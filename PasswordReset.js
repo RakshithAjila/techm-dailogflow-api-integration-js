@@ -23,7 +23,7 @@ class PasswordReset {
 
             console.log('📩 [PasswordReset] API Response:', res.data);
 
-            const isReset = res.data?.isPasswordReset === true || res.data?.isPasswordReset === 'true';
+            const isReset = res.data?.isPassword_Reset === true || res.data?.isPassword_Reset === 'true';
             return {
                 is_password_reset: isReset ? 'true' : 'false',
                 message: isReset ? 'Password reset successfully' : 'Password reset failed'

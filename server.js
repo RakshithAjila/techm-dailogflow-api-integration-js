@@ -6,7 +6,7 @@ const bodyParser = require('body-parser');
 const ValidateEmp = require('./validateEmp');
 const UnlockAccount = require('./UnlockAccount');
 const PasswordReset = require('./PasswordReset');
-const OtpGeneration = require('./OtpGeneration');
+
 
 const app = express();
 app.use(bodyParser.json());
@@ -15,23 +15,7 @@ app.use(bodyParser.json());
 const validateEmp = new ValidateEmp();
 const unlockAccount = new UnlockAccount();
 const passwordReset = new PasswordReset();
-const otpGeneration = new OtpGeneration();
 
-// ---------------------- OTP Endpoint ----------------------
-app.post('/Otp-generation', (req, res) => {
-    try {
-        console.log("📩 [OTP] Request received");
-
-        const otp = otpGeneration.generateOtp();
-
-        console.log(`✅ [OTP] Generated OTP: ${otp}`);
-
-        res.send({ otp }); // respond as JSON
-    } catch (error) {
-        console.error("❌ [OTP] Error:", error.message);
-        res.status(500).send({ error: error.message });
-    }
-});
 
 // ---------------- Dialogflow Webhook ----------------------
 app.post('/dialogflow-webhook', async (req, res) => {
@@ -49,10 +33,8 @@ app.post('/dialogflow-webhook', async (req, res) => {
             response = await unlockAccount.unlock(empId);
         } else if (intent === 'reset-password') {
             response = await passwordReset.resetPassword(empId);
-        } else if (intent === 'otp-generation') {
-            const otp = otpGeneration.generateOtp();
-            response = { otp, is_success: "true" };
-        } else {
+        } 
+         else {
             response = { message: 'Unknown intent', is_success: 'false' };
         }
 

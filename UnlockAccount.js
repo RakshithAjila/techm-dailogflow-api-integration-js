@@ -23,12 +23,13 @@ class UnlockAccount {
 
             console.log('📩 [UnlockAccount] API Response:', res.data);
 
-            const isUnlocked = res.data?.isAccountUnlock === true || res.data?.isAccountUnlock === 'true';
+            let isUnlocked = res.data?.IS_ACCOUNT_UNLOCKED === true || res.data?.IS_ACCOUNT_UNLOCKED === 'true';
             return {
                 is_account_unlocked: isUnlocked ? 'true' : 'false',
                 message: isUnlocked ? 'Account unlocked successfully' : 'Account unlock failed'
             };
         } catch (err) {
+            // Retry if 401
             if (err.response && err.response.status === 401) {
                 console.log('⚠️ [UnlockAccount] Token expired. Regenerating...');
                 token = await tokenGen.generateToken();
@@ -41,7 +42,7 @@ class UnlockAccount {
 
                 console.log('📩 [UnlockAccount] Retry API Response:', retry.data);
 
-                const isUnlocked = retry.data?.isAccountUnlock === true || retry.data?.isAccountUnlock === 'true';
+                let isUnlocked = retry.data?.IS_ACCOUNT_UNLOCKED === true || retry.data?.IS_ACCOUNT_UNLOCKED === 'true';
                 return {
                     is_account_unlocked: isUnlocked ? 'true' : 'false',
                     message: isUnlocked ? 'Account unlocked successfully' : 'Account unlock failed'
